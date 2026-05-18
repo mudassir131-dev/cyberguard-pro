@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Oxanium:wght@200..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #04040a;
+  --surface-1: #090912;
+  --surface-2: #0d0d1c;
+  --surface-3: #111128;
+  --border: #1c1c38;
+  --border-glow: #252550;
+  --accent: #00ffa3;
+  --accent-blue: #00c8ff;
+  --danger: #ff3055;
+  --warn: #ffa040;
+  --text-bright: #e8f0ff;
+  --text-body: #9aaac8;
+  --text-dim: #4a5478;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-body);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    #00ffa3 2px,
+    #00ffa3 4px
+  );
+  opacity: 0.025;
+  z-index: 9999;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090912;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c1c38;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00ffa340;
+}
+
+.hex-bg {
+  animation: hexPulse 3s infinite;
+}
+
+.cursor::after {
+  content: '|';
+  animation: blink 1s infinite;
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 10px rgba(0, 255, 163, 0.3);
+  }
+}
